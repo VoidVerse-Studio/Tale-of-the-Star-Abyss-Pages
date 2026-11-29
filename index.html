@@ -66,10 +66,7 @@
     #wy-logo .wy-img { inset: 0; background: var(--wy-logo) center / contain no-repeat; filter: drop-shadow(0 0 22px rgba(255,208,120,.20)); }
     #wy-logo .wy-halo { left: 50%; top: 31%; width: 156%; aspect-ratio: 1; transform: translate(-50%, -50%);
         background: radial-gradient(circle, rgba(255,216,146,.22) 0, rgba(255,206,130,.09) 36%, rgba(255,206,130,0) 62%); animation: wy-halo 5.2s ease-in-out infinite alternate; }
-    #wy-logo .wy-sweep, #wy-logo .wy-ring { inset: 0; overflow: hidden; -webkit-mask: var(--wy-logo) center / contain no-repeat; mask: var(--wy-logo) center / contain no-repeat; }
-    #wy-logo .wy-sweep::before { content: ""; position: absolute; top: -12%; bottom: -12%; left: -80%; width: 46%;
-        background: linear-gradient(90deg, rgba(255,250,228,0), rgba(255,250,230,.42) 36%, rgba(255,253,240,.82) 50%, rgba(255,250,230,.42) 64%, rgba(255,250,228,0));
-        transform: skewX(-22deg) translateX(0); animation: wy-sweep 6.6s cubic-bezier(.45,0,.25,1) infinite; }
+    #wy-logo .wy-ring { inset: 0; overflow: hidden; -webkit-mask: var(--wy-logo) center / contain no-repeat; mask: var(--wy-logo) center / contain no-repeat; }
     /* the glint on the rings: a thin arc of light with a bright head, exactly on the outer ring's circle (centre 50.15 %,
        31.4 %, radius 44.1 % of the width) and, the other way round and slower, on the inner one (52.6 %, 29.3 %, 42.3 %) */
     #wy-logo .wy-ring::before, #wy-logo .wy-ring::after { content: ""; position: absolute; border-radius: 50%;
@@ -115,7 +112,6 @@
     #error { color: #f0deb4; background: #0c0a1c; letter-spacing: .08em; }
     #rotate-hint { color: #f0deb4; background: rgba(12,10,28,.96); }
     @keyframes wy-halo { from { opacity: .55; transform: translate(-50%, -50%) scale(.94); } to { opacity: 1; transform: translate(-50%, -50%) scale(1.05); } }
-    @keyframes wy-sweep { 0% { transform: skewX(-22deg) translateX(0); } 36%, 100% { transform: skewX(-22deg) translateX(520%); } }
     @keyframes wy-spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
     @keyframes wy-spin-back { from { transform: scaleX(-1) rotate(0deg); } to { transform: scaleX(-1) rotate(360deg); } }
     @keyframes wy-glint { 0%, 100% { opacity: .12; transform: translate(-50%, -50%) scale(.45) rotate(0deg); } 50% { opacity: 1; transform: translate(-50%, -50%) scale(1.1) rotate(16deg); } }
@@ -125,7 +121,7 @@
     @keyframes wy-twinkle { 0%, 100% { opacity: .35; } 50% { opacity: 1; } }
     @keyframes wy-pulse { 0%, 100% { opacity: .78; } 50% { opacity: 1; } }
     @keyframes wy-fade { from { opacity: 0; } to { opacity: 1; } }
-    @media (prefers-reduced-motion: reduce) { #loading .wy-bg, #loading .wy-mist, #loading .wy-stars, #loading .wy-stars::after, #enter-button, #wy-logo i, #wy-logo i::before { animation: none; } #wy-logo .wy-sweep, #wy-logo .wy-ring, #wy-logo .wy-comet, #wy-logo .wy-dust { display: none; } #wy-logo .wy-star { opacity: .7; transform: translate(-50%, -50%) scale(.8); } }
+    @media (prefers-reduced-motion: reduce) { #loading .wy-bg, #loading .wy-mist, #loading .wy-stars, #loading .wy-stars::after, #enter-button, #wy-logo i, #wy-logo i::before { animation: none; } #wy-logo .wy-ring, #wy-logo .wy-comet, #wy-logo .wy-dust { display: none; } #wy-logo .wy-star { opacity: .7; transform: translate(-50%, -50%) scale(.8); } }
   </style>
 </head>
 <body>
@@ -139,7 +135,7 @@
     <div class="wy-mist m2"></div>
     <div class="wy-mist m1"></div>
     <div class="wy-core">
-      <div id="wy-logo" role="img" aria-label="星渊引"><i class="wy-halo"></i><i class="wy-img"></i><i class="wy-sweep"></i><i class="wy-ring"></i><i class="wy-comet"></i><i class="wy-star" style="--x:31.5%;--y:2.3%;--s:1.0;--t:3.4s;--d:-0.4s"></i><i class="wy-star" style="--x:33.6%;--y:4.6%;--s:0.8;--t:4.1s;--d:-2.2s"></i><i class="wy-star" style="--x:10.9%;--y:9.6%;--s:1.25;--t:3.0s;--d:-1.1s"></i><i class="wy-star" style="--x:14.8%;--y:11.1%;--s:1.0;--t:3.7s;--d:-2.9s"></i><i class="wy-star" style="--x:20.9%;--y:9.1%;--s:0.8;--t:4.4s;--d:-0.2s"></i><i class="wy-star" style="--x:7.3%;--y:19.2%;--s:1.3;--t:3.2s;--d:-1.9s"></i><i class="wy-star" style="--x:19.7%;--y:43.5%;--s:0.7;--t:4.8s;--d:-3.3s"></i><i class="wy-star" style="--x:33.6%;--y:43.2%;--s:0.7;--t:5.2s;--d:-1.4s"></i><i class="wy-star" style="--x:13.0%;--y:54.8%;--s:0.9;--t:4.0s;--d:-0.8s"></i><i class="wy-dust" style="--x:24%;--y:40%;--dx:5px;--t:7.5s;--d:-1.0s"></i><i class="wy-dust" style="--x:70%;--y:46%;--dx:-6px;--t:8.4s;--d:-4.2s"></i><i class="wy-dust" style="--x:36%;--y:66%;--dx:7px;--t:9.0s;--d:-6.5s"></i><i class="wy-dust" style="--x:62%;--y:78%;--dx:-4px;--t:7.9s;--d:-2.8s"></i><i class="wy-dust" style="--x:48%;--y:30%;--dx:3px;--t:8.8s;--d:-5.5s"></i><i class="wy-dust" style="--x:80%;--y:62%;--dx:5px;--t:9.6s;--d:-0.6s"></i><i class="wy-dust" style="--x:30%;--y:86%;--dx:-5px;--t:8.1s;--d:-3.7s"></i></div>
+      <div id="wy-logo" role="img" aria-label="星渊引"><i class="wy-halo"></i><i class="wy-img"></i><i class="wy-ring"></i><i class="wy-comet"></i><i class="wy-star" style="--x:31.5%;--y:2.3%;--s:1.0;--t:3.4s;--d:-0.4s"></i><i class="wy-star" style="--x:33.6%;--y:4.6%;--s:0.8;--t:4.1s;--d:-2.2s"></i><i class="wy-star" style="--x:10.9%;--y:9.6%;--s:1.25;--t:3.0s;--d:-1.1s"></i><i class="wy-star" style="--x:14.8%;--y:11.1%;--s:1.0;--t:3.7s;--d:-2.9s"></i><i class="wy-star" style="--x:20.9%;--y:9.1%;--s:0.8;--t:4.4s;--d:-0.2s"></i><i class="wy-star" style="--x:7.3%;--y:19.2%;--s:1.3;--t:3.2s;--d:-1.9s"></i><i class="wy-star" style="--x:19.7%;--y:43.5%;--s:0.7;--t:4.8s;--d:-3.3s"></i><i class="wy-star" style="--x:33.6%;--y:43.2%;--s:0.7;--t:5.2s;--d:-1.4s"></i><i class="wy-star" style="--x:13.0%;--y:54.8%;--s:0.9;--t:4.0s;--d:-0.8s"></i><i class="wy-dust" style="--x:24%;--y:40%;--dx:5px;--t:7.5s;--d:-1.0s"></i><i class="wy-dust" style="--x:70%;--y:46%;--dx:-6px;--t:8.4s;--d:-4.2s"></i><i class="wy-dust" style="--x:36%;--y:66%;--dx:7px;--t:9.0s;--d:-6.5s"></i><i class="wy-dust" style="--x:62%;--y:78%;--dx:-4px;--t:7.9s;--d:-2.8s"></i><i class="wy-dust" style="--x:48%;--y:30%;--dx:3px;--t:8.8s;--d:-5.5s"></i><i class="wy-dust" style="--x:80%;--y:62%;--dx:5px;--t:9.6s;--d:-0.6s"></i><i class="wy-dust" style="--x:30%;--y:86%;--dx:-5px;--t:8.1s;--d:-3.7s"></i></div>
       <div id="loading-title">星渊引</div>
       <div id="progress-track"><div id="progress-bar"></div></div>
       <div class="wy-line"><span class="wy-word">载入中</span><span class="wy-sep"></span><span id="progress-text">0%</span></div>
@@ -149,7 +145,7 @@
   <section id="error"></section>
   <aside id="rotate-hint">请将手机转回竖屏</aside>
   <script>
-(function(){var NAME='game_build.data.unityweb',PARTS=14,SIZE=554321414,RAW=587801830,STORE='wy-data-parts';
+(function(){var NAME='game_build.data.unityweb',PARTS=14,SIZE=554305725,RAW=587794895,STORE='wy-data-parts';
 /* The game's data file is published in parts (the host takes no file over 100 MB). The page's fetch of the data file is
    answered with ONE stream: the parts in order, read only as fast as they are used, and -- where the browser can --
    unzipped by the browser itself on the way (DecompressionStream). Unity's loader then gets the plain data and never
@@ -211,7 +207,7 @@ window.fetch=function(input,init){var url=typeof input==='string'?input:((input&
     const buildUrl = "Build";
     const query = new URLSearchParams(window.location.search);
     const cacheVersion = query.get("v") || "161.0.0";
-    const cacheSuffix = "?v=" + encodeURIComponent(cacheVersion) + "&b=wy11282345";
+    const cacheSuffix = "?v=" + encodeURIComponent(cacheVersion) + "&b=wy11290145";
     const salt = window.__ENTRY_SALT__ || "starabyss-mobile-entry-v148";
     const PRODUCT = "星渊引";
     const VERSION = "161.0.0";
