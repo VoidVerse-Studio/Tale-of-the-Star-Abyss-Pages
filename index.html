@@ -39,6 +39,39 @@
   }
 })();
 </script>
+<script id="wm-cloudfix">
+// (11-30 #101) 星渊引's title, the flight after 「开始游戏」 (the user, 22:51-22:57: 「你这个桥的灯怎么也有重影一飞过去这个云感觉就怪怪的了，
+// 尤其是亭子后面的云」, 「就是飞起来的时候，云的涂层不要很奇怪，里面也不要有亭子啊，塔的重影」, 「你这块云咋回事？感觉像矩形的」).
+// The cloud cards are painted with the picture as the title's camera sees it (that is what makes them vanish into it at the title).
+// Once the camera leaves its place they carried off whatever the picture showed where they lie: the bridge's rail and lamps, the
+// pavilion's lotus seat, the tower's eaves; and before the tower they wore a second picture ("the cloud before the tower") only
+// inside its outline as seen from the title -- straight-edged patches once the camera moved. Now, in flight, every cloud card
+// (_Billboard, alpha-blended; not a building, not the near terrace) wears the sky picture (_MP_PlateSky: cloud and sky only, the
+// buildings and the bridge taken out of it) wherever it lies, blended in as the flight starts (_MP_SkyDepth.z, 0 at the title:
+// the title itself is unchanged), and no longer wears the "cloud before the tower" picture. Every other piece (the bridge, the
+// river under it, the falls' moving water, the ground) keeps the rule it had. (_Billboard is declared in this program too: the
+// vertex program has it as a highp float, and so does this one, so the two stages agree.)
+// The same change goes into MoonPalaceFX.shader (PlateAt, and the _MP_PlateFore branch) with the next Unity build.
+(function () {
+  var P = [{"f": "\nuniform \tfloat _DstBlend;\n", "r": "\nuniform \tfloat _DstBlend;\nuniform \tfloat _Billboard;\n"}, {"f": "            u_xlatb4.x = u_xlatb4.x && u_xlatb17.x;\n            u_xlat6.xyz = (-u_xlat16_5.xyz) + u_xlat7.xyz;", "r": "            u_xlatb4.x = u_xlatb4.x && u_xlatb17.x;\n            u_xlatb4.x = u_xlatb4.x || (0.5<_Billboard && 1.5<_DstBlend && _Near<0.5 && _Tower<0.5);\n            u_xlat6.xyz = (-u_xlat16_5.xyz) + u_xlat7.xyz;"}, {"f": "            u_xlatb6.x = u_xlatb6.x && u_xlatb19;\n", "r": "            u_xlatb6.x = u_xlatb6.x && u_xlatb19;\n            u_xlatb6.x = u_xlatb6.x || (0.5<_Billboard && 1.5<_DstBlend && _Near<0.5 && _Tower<0.5);\n"}, {"f": "                u_xlatb0.x = u_xlatb0.x && u_xlatb26;\n", "r": "                u_xlatb0.x = u_xlatb0.x && u_xlatb26;\n                u_xlatb0.x = u_xlatb0.x || (0.5<_Billboard && 1.5<_DstBlend && _Near<0.5 && _Tower<0.5);\n"}, {"f": "                    u_xlatb13.x = u_xlatb39 && u_xlatb13.x;\n                    if(u_xlatb13.x){\n                        u_xlat13 = textureLod(_MP_PlateSky", "r": "                    u_xlatb13.x = u_xlatb39 && u_xlatb13.x;\n                    u_xlatb13.x = u_xlatb13.x && !(0.5<_Billboard && 1.5<_DstBlend && _Near<0.5 && _Tower<0.5);\n                    if(u_xlatb13.x){\n                        u_xlat13 = textureLod(_MP_PlateSky"}];
+  var stats = window.__wmCloudFix = { seen: 0, patched: 0, missed: 0 };
+  function patch(src) {
+    if (typeof src !== 'string' || src.indexOf('_MP_PlateTF') < 0 || src.indexOf('_MP_PlateSky') < 0 || src.indexOf('SV_Target0') < 0) return src;
+    stats.seen++;
+    for (var i = 0; i < P.length; i++) if (src.indexOf(P[i].f) < 0) { stats.missed++; return src; }
+    for (var j = 0; j < P.length; j++) src = src.split(P[j].f).join(P[j].r);
+    stats.patched++;
+    return src;
+  }
+  for (var G of [window.WebGL2RenderingContext, window.WebGLRenderingContext]) {
+    if (!G) continue;
+    (function (G) {
+      var ss = G.prototype.shaderSource;
+      G.prototype.shaderSource = function (sh, src) { return ss.call(this, sh, patch(src)); };
+    })(G);
+  }
+})();
+</script>
   <meta name="viewport" content="width=device-width,height=device-height,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
   <meta name="theme-color" content="#0c0a1c">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -182,7 +215,7 @@
   <section id="error"></section>
   <aside id="rotate-hint">请将手机转回竖屏</aside>
   <script>
-(function(){var NAME='game_build.data.unityweb',PARTS=14,SIZE=563631561,RAW=593057274,STORE='wy-data-parts';
+(function(){var NAME='game_build.data.unityweb',PARTS=14,SIZE=563868232,RAW=593331564,STORE='wy-data-parts';
 /* The game's data file is published in parts (the host takes no file over 100 MB). The page's fetch of the data file is
    answered with ONE stream: the parts in order, read only as fast as they are used, and -- where the browser can --
    unzipped by the browser itself on the way (DecompressionStream). Unity's loader then gets the plain data and never
@@ -244,7 +277,7 @@ window.fetch=function(input,init){var url=typeof input==='string'?input:((input&
     const buildUrl = "Build";
     const query = new URLSearchParams(window.location.search);
     const cacheVersion = query.get("v") || "161.0.0";
-    const cacheSuffix = "?v=" + encodeURIComponent(cacheVersion) + "&b=wy12010431";
+    const cacheSuffix = "?v=" + encodeURIComponent(cacheVersion) + "&b=wy12010512";
     const salt = window.__ENTRY_SALT__ || "starabyss-mobile-entry-v148";
     const PRODUCT = "星渊引";
     const VERSION = "161.0.0";
