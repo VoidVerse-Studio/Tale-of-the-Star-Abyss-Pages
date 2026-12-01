@@ -2,6 +2,43 @@
 <html lang="zh-CN">
 <head>
   <meta charset="utf-8">
+<script id="wm-depthfix">
+// (11-30) 九州舆图: the map's stage stands 6000 units below the world's origin (WorldMap3DView.StageOrigin). Its vertex shaders
+// compute the screen position as VP x world: on the web (OpenGL depth, not D3D's reversed depth) the depth row of VP is ~1, so the
+// 6000-unit terms cancel only to about 4e-4 -- more than the depth difference between two surfaces a centimetre apart. Layers
+// lying close (the brocade over the rolled paper, the title slip, gold bands on terraces, sea against land ...) then fight for
+// the same pixels, differently in every frame: flickering strips ("画卷打开的时候一直在跳帧闪帧"). The test project (D3D11)
+// never showed it. Here every map vertex shader (it declares _WM_Origin) gets the same position from the small numbers instead:
+//   VP x w  =  VP3x3 x (w - origin)  +  VP x (origin, 1)        (the second term is the same for every vertex of the frame)
+// Shaders without _WM_Origin are passed on untouched. The proper fix goes into WorldMap3D.cginc (WM_ClipPos) with the next build.
+(function () {
+  var VP = 'hlslcc_mtx4x4unity_MatrixVP', O = '_WM_Origin';
+  var stats = window.__wmDepthFix = { patched: 0, seen: 0, missed: 0 };
+  function patch(src) {
+    if (typeof src !== 'string' || src.indexOf(O) < 0 || src.indexOf(VP + '[3]') < 0 || src.indexOf('gl_Position') < 0) return src;
+    stats.seen++;
+    var n = 0;
+    var out = src.replace(/gl_Position = (u_xlat\d+) \+ hlslcc_mtx4x4unity_MatrixVP\[3\];/g, function (m, uA, at) {
+      var before = src.slice(0, at), key = uA + ' = ' + VP + '[2] * ', i = before.lastIndexOf(key);
+      if (i < 0) return m;
+      var rest = before.slice(i + key.length), mm = /^(u_xlat\d+)\.zzzz \+ /.exec(rest);
+      if (!mm) return m;
+      var w = mm[1]; n++;
+      return 'gl_Position = (' + VP + '[0] * (' + w + '.x - ' + O + '.x) + ' + VP + '[1] * (' + w + '.y - ' + O + '.y) + ' + VP + '[2] * (' + w + '.z - ' + O + '.z))'
+        + ' + (' + VP + '[0] * ' + O + '.x + ' + VP + '[1] * ' + O + '.y + ' + VP + '[2] * ' + O + '.z + ' + VP + '[3]);';
+    });
+    if (n > 0) stats.patched++; else stats.missed++;
+    return out;
+  }
+  for (var G of [window.WebGL2RenderingContext, window.WebGLRenderingContext]) {
+    if (!G) continue;
+    (function (G) {
+      var ss = G.prototype.shaderSource;
+      G.prototype.shaderSource = function (sh, src) { return ss.call(this, sh, patch(src)); };
+    })(G);
+  }
+})();
+</script>
   <meta name="viewport" content="width=device-width,height=device-height,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
   <meta name="theme-color" content="#0c0a1c">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -145,7 +182,7 @@
   <section id="error"></section>
   <aside id="rotate-hint">请将手机转回竖屏</aside>
   <script>
-(function(){var NAME='game_build.data.unityweb',PARTS=14,SIZE=563458255,RAW=592936907,STORE='wy-data-parts';
+(function(){var NAME='game_build.data.unityweb',PARTS=14,SIZE=564183393,RAW=593692406,STORE='wy-data-parts';
 /* The game's data file is published in parts (the host takes no file over 100 MB). The page's fetch of the data file is
    answered with ONE stream: the parts in order, read only as fast as they are used, and -- where the browser can --
    unzipped by the browser itself on the way (DecompressionStream). Unity's loader then gets the plain data and never
@@ -207,7 +244,7 @@ window.fetch=function(input,init){var url=typeof input==='string'?input:((input&
     const buildUrl = "Build";
     const query = new URLSearchParams(window.location.search);
     const cacheVersion = query.get("v") || "161.0.0";
-    const cacheSuffix = "?v=" + encodeURIComponent(cacheVersion) + "&b=wy11302210";
+    const cacheSuffix = "?v=" + encodeURIComponent(cacheVersion) + "&b=wy12010045";
     const salt = window.__ENTRY_SALT__ || "starabyss-mobile-entry-v148";
     const PRODUCT = "星渊引";
     const VERSION = "161.0.0";
